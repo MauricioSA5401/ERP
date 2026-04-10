@@ -1,0 +1,17 @@
+# Entornos Virtuales
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno
+.env
+
+# Miscelaneos
+.DS_Store
+*.db
+.pytest_cache/
