@@ -21,7 +21,7 @@ const Dashboard = () => {
             </div>
             
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
-                <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', transition: 'transform 0.3s', cursor: 'pointer' }}>
+                <div onClick={() => navigate('/catalogo')} className="glass-panel" style={{ padding: '40px', textAlign: 'center', transition: 'transform 0.3s', cursor: 'pointer' }}>
                     <div style={{ fontSize: '40px', marginBottom: '15px' }}>📦</div>
                     <h3>Catálogo</h3>
                 </div>

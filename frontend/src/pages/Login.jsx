@@ -51,6 +51,12 @@ const Login = () => {
         <button type="submit" className="btn-primary" disabled={loading}>
           {loading ? 'AUTENTICANDO...' : 'ENTRAR AL SISTEMA'}
         </button>
+
+        <div style={{ textAlign: 'center', marginTop: '15px' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>
+            ¿Nuevo operador? <Link to="/register" style={{ color: 'var(--accent-primary)', textDecoration: 'none' }}>Regístralo aquí</Link>
+          </p>
+        </div>
       </form>
     </div>
   );

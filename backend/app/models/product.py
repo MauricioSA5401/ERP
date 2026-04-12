@@ -17,6 +17,8 @@ class Producto(Base):
     nombre = Column(String, index=True, nullable=False)
     descripcion = Column(String, nullable=True)
     precio = Column(Float, nullable=False, default=0.0)
+    tipo = Column(String, nullable=False, default="PRODUCTO_TERMINADO")
+    unidad_medida = Column(String, nullable=False, default="PZA")
     
     categoria_id = Column(Integer, ForeignKey("categorias.id"), nullable=False)
     usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
