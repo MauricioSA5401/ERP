@@ -30,7 +30,7 @@ async def get_inventario_general(db: AsyncSession, skip: int = 0, limit: int = 1
     result = await db.execute(select(Inventario).offset(skip).limit(limit))
     return result.scalars().all()
 
-async def registrar_movimiento(db: AsyncSession, mov_in: MovimientoCreate, usuario_id: int):
+async def registrar_movimiento(db: AsyncSession, mov_in: MovimientoCreate, usuario_id: int, auto_commit: bool = True):
     from app.models.product import Producto
     
     prod_check = await db.execute(select(Producto).where(Producto.id == mov_in.producto_id))
@@ -78,6 +78,7 @@ async def registrar_movimiento(db: AsyncSession, mov_in: MovimientoCreate, usuar
         cantidad=mov_in.cantidad
     )
     db.add(movimiento)
-    await db.commit()
-    await db.refresh(movimiento)
+    if auto_commit:
+        await db.commit()
+        await db.refresh(movimiento)
     return movimiento

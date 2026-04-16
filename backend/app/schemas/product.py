@@ -24,6 +24,8 @@ class ProductoBase(BaseModel):
     descripcion: Optional[str] = None
     precio: float
     categoria_id: int
+    tipo: str = "PRODUCTO_TERMINADO"
+    unidad_medida: str = "PZA"
 
 class ProductoCreate(ProductoBase):
     pass
@@ -34,6 +36,8 @@ class ProductoUpdate(BaseModel):
     descripcion: Optional[str] = None
     precio: Optional[float] = None
     categoria_id: Optional[int] = None
+    tipo: Optional[str] = None
+    unidad_medida: Optional[str] = None
 
 class ProductoResponse(ProductoBase):
     id: int
